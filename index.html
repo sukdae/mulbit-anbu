@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물빛안부 | 전기·수도로 먼저 찾아가는 노인 복지</title>
+<meta name="description" content="독거노인 가구의 전기·수도 사용 패턴으로 위기를 먼저 알아채고, 맞춤 복지 프로그램까지 연결하는 복지 담당자용 대시보드">
+<style>
+  :root{
+    --bg:#f6f8f7; --card:#ffffff; --ink:#1d2a26; --sub:#5b6b66; --line:#e1e7e4;
+    --water:#2f7fc1; --water-soft:#e6f1fa; --light:#e0a325; --light-soft:#fdf4e1;
+    --alert:#c8452f; --alert-soft:#fbe9e6; --ok:#2f8f63; --ok-soft:#e4f4ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
+  main{max-width:640px;margin:0 auto;padding:0 18px 48px}
+  a{color:var(--water)}
+  header.hero{background:linear-gradient(160deg,#1f4f74 0%,#2f7fc1 60%,#e0a325 140%);color:#fff;padding:44px 22px 36px;text-align:center}
+  .hero .tag{display:inline-block;font-size:13px;letter-spacing:.04em;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+  .hero h1{font-size:34px;line-height:1.25;margin-bottom:10px}
+  .hero h1 .w{color:#bfe1ff}.hero h1 .l{color:#ffd77a}
+  .hero p{font-size:16px;opacity:.95;max-width:30em;margin:0 auto}
+  nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,248,247,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+          overflow-x:auto;white-space:nowrap;padding:10px 14px;font-size:14px}
+  nav.toc a{color:var(--sub);text-decoration:none;margin-right:14px;font-weight:600}
+  section{margin-top:38px;scroll-margin-top:52px}
+  h2{font-size:22px;margin-bottom:6px;line-height:1.4}
+  h2 small{display:block;font-size:13px;color:var(--sub);font-weight:600;letter-spacing:.05em;margin-bottom:2px}
+  h3{font-size:16.5px;line-height:1.45}
+  .lead{color:var(--sub);margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
+  .card p{font-size:14.5px;margin-top:6px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .stat b{display:block;font-size:28px;line-height:1.2;color:var(--alert)}
+  .stat span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block}
+  .stat.wide{grid-column:1/-1}
+  .bars{margin-top:10px}
+  .brow{font-size:13.5px;margin-top:8px}
+  .brow .lab{display:flex;justify-content:space-between;gap:8px}
+  .brow .lab b{white-space:nowrap}
+  .bar{height:11px;border-radius:6px;background:var(--line);margin-top:3px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px;background:var(--water)}
+  .bar i.r{background:var(--alert)}.bar i.y{background:var(--light)}.bar i.g{background:#9aa8a3}
+  .src{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+  .quote{border-left:4px solid var(--light);background:var(--light-soft);padding:12px 14px;border-radius:0 12px 12px 0;margin-top:12px;font-weight:600;font-size:15px}
+  .quote cite{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--sub);margin-top:4px}
+  .voice{background:#f3f1ec;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14.5px}
+  .voice b{display:block;font-size:12.5px;color:var(--sub);font-weight:600;margin-bottom:2px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .vs div{border-radius:14px;padding:14px;font-size:14.5px}
+  .vs .old{background:#eef0ef}.vs .new{background:var(--ok-soft)}
+  .vs h3{font-size:15px;margin-bottom:4px}
+  .key{background:var(--card);border:2px solid var(--alert);border-radius:16px;padding:18px;margin-top:12px}
+  .key .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chip{font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px}
+  .chip.l{background:var(--light-soft);color:#8a5d00}.chip.w{background:var(--water-soft);color:#1d5c8f}.chip.a{background:var(--alert-soft);color:var(--alert)}
+  ol.flow{list-style:none;counter-reset:f;margin-top:12px}
+  ol.flow li{counter-increment:f;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 56px;margin-bottom:10px}
+  ol.flow li::before{content:counter(f);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--water);color:#fff;
+                     font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.flow b:first-child{display:block}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+  summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--sub);font-size:20px;font-weight:400}
+  details[open] summary::after{content:"−"}
+  details .body{padding:0 16px 16px;font-size:14.5px;color:var(--ink)}
+  details .body p{margin-top:8px}
+  details .body ul{padding-left:18px;margin-top:6px}
+  details .body li{margin-top:4px}
+  details.study summary{display:block;padding-right:40px;position:relative}
+  details.study summary::after{position:absolute;right:16px;top:14px}
+  details.study summary .who{display:block;font-size:12.5px;color:var(--sub);font-weight:600}
+  details.study summary .claim{display:block;font-size:16px;margin-top:2px;line-height:1.45}
+  .lv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;flex-shrink:0}
+  .lv.r{background:var(--alert-soft);color:var(--alert)}.lv.y{background:var(--light-soft);color:#8a5d00}.lv.g{background:var(--water-soft);color:#1d5c8f}
+  .sig{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .sig span{font-size:12.5px;background:#f0f3f2;border-radius:6px;padding:2px 8px}
+  .to{margin-top:4px}.to b{color:var(--ok)}
+  table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+  table.t th{color:var(--sub);font-weight:600}
+  table.t td.n{text-align:right;white-space:nowrap}
+  .map{display:grid;gap:10px;margin-top:12px}
+  .map .m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px}
+  .map .m .f{color:var(--sub);font-size:13px}
+  .map .m .a{margin-top:6px}.map .m .a::before{content:"→ ";color:var(--ok);font-weight:900}
+  .video{aspect-ratio:16/9;border-radius:16px;background:#1d2a26;color:#cfd8d5;display:flex;align-items:center;justify-content:center;
+         text-align:center;font-size:15px;margin-top:12px;padding:20px}
+  .steps{display:grid;gap:10px;margin-top:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px}
+  .step em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--ok);border-radius:6px;padding:2px 8px;margin-right:6px}
+  ul.principles{list-style:none;margin-top:12px}
+  ul.principles li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 44px;margin-bottom:8px;position:relative;font-size:14.5px}
+  ul.principles li::before{content:"✓";position:absolute;left:16px;top:12px;color:var(--ok);font-weight:900}
+  .warn{background:var(--alert-soft);border-radius:14px;padding:14px;margin-top:12px;font-size:14.5px}
+  ol.refs{font-size:13px;color:var(--sub);padding-left:20px;margin-top:10px}
+  ol.refs li{margin-bottom:7px}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  /* charts */
+  svg.chart{width:100%;height:auto;display:block;margin-top:8px}
+  svg.chart text{font-family:inherit;fill:var(--sub);font-size:10px}
+  svg.chart .axis{stroke:var(--line);stroke-width:1}
+  svg.chart .lbl{fill:var(--ink);font-size:11px;font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--sub);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  .stack{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:10px}
+  .stack span{display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+  .kpi b{display:block;font-size:22px;color:var(--alert);line-height:1.2}
+  .kpi span{font-size:11.5px;color:var(--sub);line-height:1.4;display:block;margin-top:2px}
+  .donutwrap{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .donutwrap svg{width:110px;flex-shrink:0}
+  .pin{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin-top:10px;font-size:14px}
+  .pin b{background:var(--water);color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;height:fit-content}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="tag">복지 담당자용 위기 감지·복지 연계 대시보드</span>
+  <h1><span class="w">물</span>과 <span class="l">빛</span>으로<br>먼저 묻는 안부</h1>
+  <p>독거노인 가구의 <b>전기·수도 사용 패턴</b>에서 이상 신호를 먼저 알아채고, 그 상황에 맞는 <b>복지 프로그램</b>까지 연결합니다.</p>
+</header>
+
+<nav class="toc">
+  <a href="#problem">문제</a><a href="#ulsan">왜 울산인가</a><a href="#evidence">연구 근거</a><a href="#gap">빈틈</a><a href="#idea">아이디어</a><a href="#match">맞춤 연결</a><a href="#design">설계 근거</a><a href="#demo">시연</a><a href="#real">실현 가능성</a><a href="#ethics">원칙</a><a href="#refs">참고문헌</a>
+</nav>
+
+<main>
+
+<!-- 01 문제 -->
+<section id="problem">
+  <h2><small>01 문제</small>복지가 가장 필요한 사람이 가장 멀리 있습니다</h2>
+  <p class="lead">노인은 디지털 취약계층 가운데서도 가장 뒤처져 있고, 새 기술이 나올수록 격차가 다시 벌어집니다.</p>
+
+  <div class="stats">
+    <div class="stat"><b>71.8%</b><span>고령층 디지털정보화 수준<br>(일반 국민 = 100, 4대 취약계층 중 최저)</span></div>
+    <div class="stat"><b>29.4%</b><span>70대 이상 디지털 역량 수준<br>(60대는 63.1%)</span></div>
+    <div class="stat wide">
+      <span>AI 서비스 이용 경험</span>
+      <div class="brow"><div class="lab"><span>일반 국민</span><b>59.4%</b></div><div class="bar"><i style="width:59.4%"></i></div></div>
+      <div class="brow"><div class="lab"><span>고령층</span><b style="color:var(--alert)">30.2%</b></div><div class="bar"><i class="r" style="width:30.2%"></i></div></div>
+      <span style="margin-top:8px">전체 정보화 수준(71.8%)보다 AI에서 격차가 훨씬 큽니다. 새 기술일수록 더 크게 벌어집니다.</span>
+    </div>
+  </div>
+  <p class="src">출처: 과학기술정보통신부·한국지능정보사회진흥원, 「2025 디지털정보격차 실태조사」 [1]</p>
+</section>
+
+<!-- 02 왜 울산인가 -->
+<section id="ulsan">
+  <h2><small>02 왜 울산인가</small>전국에서 가장 빨리 늙는 도시</h2>
+  <p class="lead">울산은 아직 전국 평균보다 젊습니다. 하지만 늙는 속도는 전국 1위이고, 돌봄과 의료는 그 속도를 따라가지 못하고 있습니다.</p>
+
+  <div class="card">
+    <h3>울산의 65세 이상 인구 비율</h3>
+    <svg class="chart" viewBox="0 0 340 200" role="img" aria-label="울산 고령인구 비율 추이와 전망: 2010년 6.7%, 2020년 12.1%, 2026년 19.4%, 2038년 34.2%, 2052년 43.7%">
+      <line class="axis" x1="36" y1="170" x2="326" y2="170"/>
+      <line class="axis" x1="36" y1="20" x2="36" y2="170"/>
+      <text x="30" y="173" text-anchor="end">0</text>
+      <text x="30" y="113" text-anchor="end">20%</text>
+      <text x="30" y="53" text-anchor="end">40%</text>
+      <line x1="36" y1="110" x2="326" y2="110" stroke="var(--alert)" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="324" y="105" text-anchor="end" style="fill:var(--alert)">초고령사회 20%</text>
+      <line x1="160.3" y1="110" x2="160.3" y2="170" stroke="var(--alert)" stroke-width="1" stroke-dasharray="2 3"/>
+      <text x="160.3" y="183" text-anchor="middle" style="fill:var(--alert);font-weight:700">2028</text>
+      <polyline points="36,149.9 105,133.7 146.5,111.8" fill="none" stroke="var(--water)" stroke-width="3"/>
+      <polyline points="146.5,111.8 229.3,67.4 326,38.9" fill="none" stroke="var(--water)" stroke-width="3" stroke-dasharray="6 5"/>
+      <g fill="var(--water)"><circle cx="36" cy="149.9" r="4"/><circle cx="105" cy="133.7" r="4"/><circle cx="146.5" cy="111.8" r="5"/></g>
+      <g fill="#fff" stroke="var(--water)" stroke-width="2"><circle cx="229.3" cy="67.4" r="4"/><circle cx="326" cy="38.9" r="4"/></g>
+      <text class="lbl" x="40" y="141">6.7%</text>
+      <text class="lbl" x="105" y="126" text-anchor="middle">12.1%</text>
+      <text class="lbl" x="140" y="100" text-anchor="end">19.4%</text>
+      <text class="lbl" x="229.3" y="58" text-anchor="middle">34.2%</text>
+      <text class="lbl" x="322" y="30" text-anchor="end">43.7%</text>
+      <text x="36" y="196" text-anchor="middle">2010</text><text x="105" y="196" text-anchor="middle">2020</text><text x="146.5" y="196" text-anchor="middle">2026</text><text x="229.3" y="196" text-anchor="middle">2038</text><text x="326" y="196" text-anchor="end">2052</text>
+    </svg>
+    <div class="legend"><span><i style="background:var(--water)"></i>실제</span><span><i style="background:#fff;border:2px solid var(--water)"></i>전망(점선)</span></div>
+    <p>2028년에 초고령사회에 들어서고, 2052년에는 <b>10명 중 4명 이상</b>이 65세 이상이 됩니다. 2026~2052년 상승폭(24.3%p)은 17개 시·도 중 가장 큽니다.</p>
+    <p class="src">국가데이터처 「2026 고령자 통계」 인용 보도 [10]</p>
+  </div>
+
+  <div class="card">
+    <h3>16년 동안 고령인구가 늘어난 배수 (2010→2026)</h3>
+    <div class="brow"><div class="lab"><span>울산</span><b style="color:var(--alert)">2.8배</b></div><div class="bar"><i class="r" style="width:93.3%"></i></div></div>
+    <div class="brow"><div class="lab"><span>전국 평균</span><b>2.1배</b></div><div class="bar"><i class="g" style="width:70%"></i></div></div>
+    <p>7만 4천 명이던 노인이 21만 명이 되었습니다. 산업화 시기에 일하러 모인 세대가 한꺼번에 노년에 들어서고, 청년은 떠나고 있습니다.</p>
+    <p class="src">[10]</p>
+  </div>
+
+  <div class="card">
+    <h3>구·군별 노년부양비 (생산연령인구 100명당 노인 수)</h3>
+    <div class="brow"><div class="lab"><span>중구 <small style="color:var(--alert)">● 이미 초고령사회 (65세 이상 21.8%)</small></span><b>34.4명</b></div><div class="bar"><i class="r" style="width:86%"></i></div></div>
+    <div class="brow"><div class="lab"><span>울주군 <small style="color:var(--alert)">● 초고령사회 (21.1%)</small></span><b>32.8명</b></div><div class="bar"><i class="r" style="width:82%"></i></div></div>
+    <div class="brow"><div class="lab"><span>동구</span><b>31.1명</b></div><div class="bar"><i class="y" style="width:77.8%"></i></div></div>
+    <div class="brow"><div class="lab"><span>남구</span><b>26.7명</b></div><div class="bar"><i style="width:66.8%"></i></div></div>
+    <div class="brow"><div class="lab"><span>북구</span><b>19.5명</b></div><div class="bar"><i class="g" style="width:48.8%"></i></div></div>
+    <p class="src">행정안전부 주민등록 인구통계 분석 보도(2025) [11]</p>
+  </div>
+
+  <div class="card">
+    <h3>혼자 사는 노인</h3>
+    <div class="donutwrap">
+      <svg viewBox="0 0 100 100" role="img" aria-label="고령층이 1인가구가 된 이유 중 배우자 사망 62.9%">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="14"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="var(--alert)" stroke-width="14" stroke-dasharray="158.1 251.3" transform="rotate(-90 50 50)"/>
+        <text x="50" y="55" text-anchor="middle" style="font-size:17px;font-weight:800;fill:var(--ink)">62.9%</text>
+      </svg>
+      <div style="font-size:14.5px">울산 고령층이 혼자 살게 된 가장 큰 이유는 <b>배우자 사망</b>입니다. 이들은 건강이 나쁘다는 응답이 가장 많았고 생활환경 만족도도 낮았습니다.</div>
+    </div>
+    <div class="kpi">
+      <div><b>54.8%</b><span>울산 1인가구 중<br>50대 이상</span></div>
+      <div><b>19.8%</b><span>1인가구 중 가장 많은<br>연령대: 60대</span></div>
+      <div><b>290명</b><span>최근 5년<br>울산 고독사</span></div>
+    </div>
+    <p>울산의 1인가구 비율(30.9%)은 전국에서 가장 낮지만, <b>장·노년층</b>에 몰려 있습니다. 앞으로 혼자 사는 노인이 빠르게 늘어날 구조입니다.</p>
+    <p class="src">통계청 「2024 통계로 보는 1인가구」 인용 보도 [12][18]; 울산시의회 지적 [13]</p>
+  </div>
+
+  <div class="card">
+    <h3>도움을 청하지 않는 도시</h3>
+    <p style="margin-top:2px">인구 10만 명당 자살률 (2023, 전 연령)</p>
+    <div class="brow"><div class="lab"><span>울산 <small>광역시 중 최고</small></span><b style="color:var(--alert)">32.7명</b></div><div class="bar"><i class="r" style="width:81.8%"></i></div></div>
+    <div class="brow"><div class="lab"><span>전국 평균</span><b>27.3명</b></div><div class="bar"><i class="g" style="width:68.3%"></i></div></div>
+    <p>울주군에서는 우울 고위험군 노인을 찾아도 <b>사생활 노출 걱정</b> 때문에 실제 상담으로 이어진 경우가 매우 적었습니다. 위험한 노인일수록 스스로 손을 내밀지 않습니다.</p>
+    <p class="src">[14]</p>
+  </div>
+
+  <div class="card">
+    <h3>동구: 조선업 도시의 고령화</h3>
+    <svg class="chart" viewBox="0 0 340 170" role="img" aria-label="울산 동구 조선업 노동자 연령 구성 변화: 50대 이상 23%에서 36.2%로, 30대 이하 45.1%에서 29.2%로">
+      <line class="axis" x1="90" y1="20" x2="90" y2="150"/>
+      <line class="axis" x1="250" y1="20" x2="250" y2="150"/>
+      <text x="90" y="166" text-anchor="middle">2015</text><text x="250" y="166" text-anchor="middle">2023</text>
+      <line x1="90" y1="90.2" x2="250" y2="55.9" stroke="var(--alert)" stroke-width="3"/>
+      <line x1="90" y1="32.7" x2="250" y2="74.1" stroke="var(--water)" stroke-width="3"/>
+      <circle cx="90" cy="90.2" r="4.5" fill="var(--alert)"/><circle cx="250" cy="55.9" r="4.5" fill="var(--alert)"/>
+      <circle cx="90" cy="32.7" r="4.5" fill="var(--water)"/><circle cx="250" cy="74.1" r="4.5" fill="var(--water)"/>
+      <text class="lbl" x="82" y="94" text-anchor="end" style="fill:var(--alert)">50대↑ 23%</text>
+      <text class="lbl" x="258" y="59" style="fill:var(--alert)">36.2%</text>
+      <text class="lbl" x="82" y="36" text-anchor="end" style="fill:var(--water)">30대↓ 45.1%</text>
+      <text class="lbl" x="258" y="78" style="fill:var(--water)">29.2%</text>
+    </svg>
+    <p class="src" style="margin-top:0">동구 조선업 고용보험 피보험자 연령 구성</p>
+    <div class="kpi">
+      <div><b>-35%</b><span>조선업 종사자<br>(2016→2020)</span></div>
+      <div><b>-16.6%</b><span>동구 인구<br>(2015 대비)</span></div>
+      <div><b>3.2배</b><span>외국인 주민<br>(2021→2024)</span></div>
+    </div>
+    <p>숙련 노동자들은 한꺼번에 은퇴 연령에 다가가는데, 청년과 가족은 떠나고 있습니다. <b>곁에서 살펴 줄 사람</b>이 줄어드는 동네입니다.</p>
+    <p class="src">[16]</p>
+  </div>
+
+  <div class="card">
+    <h3>돌봄과 의료가 따라가지 못합니다</h3>
+    <div class="brow"><div class="lab"><span>"노인복지를 위해 의료서비스를 늘려야" (울산 시민)</span><b>67.1%</b></div><div class="bar"><i class="y" style="width:67.1%"></i></div></div>
+    <div class="brow"><div class="lab"><span>같은 응답, 70대 이상</span><b>71.6%</b></div><div class="bar"><i class="r" style="width:71.6%"></i></div></div>
+    <p style="margin-top:12px">울주군 경로당 중 식사를 제공하는 414곳의 급식도우미 배치 현황</p>
+    <div class="stack"><span style="width:19.1%;background:var(--ok)">19.1%</span><span style="width:80.9%;background:#c9d2cf;color:var(--ink)">도우미 없음 80.9%</span></div>
+    <ul style="font-size:14.5px;padding-left:18px;margin-top:10px">
+      <li>노인복지관은 울산 전체에 <b>17곳</b>입니다. 가장 늙은 중구의 새 복지관은 예산 121억 원이 모자라 2030년 준공을 바라봅니다.</li>
+      <li>울산에는 <b>노인복지주택 공급이 없습니다.</b></li>
+    </ul>
+    <p class="src">2026 울산시 사회조사 [15]; [17]; 울산시 노인복지시설 현황; 울산연구원 2026 보도</p>
+  </div>
+
+  <div class="card" style="border:2px solid var(--water)">
+    <h3>그래서 시범 지역으로 제안합니다</h3>
+    <div class="pin">
+      <b>중구</b><span>울산에서 가장 늙은 곳. 이미 초고령사회이고 노년부양비가 가장 높습니다.</span>
+      <b>동구</b><span>조선업 은퇴 세대와 인구 유출. 이웃의 돌봄망이 약해지고 있습니다.</span>
+      <b>울주군</b><span>초고령 농촌. 면 지역 노인은 복지 정보를 이해하기 가장 어려워했습니다 [2].</span>
+    </div>
+    <p style="font-size:14.5px">울산 남구는 이미 <b>전기</b> 데이터로 안부를 확인하고 있습니다 [7]. 물빛안부는 여기에 <b>수도</b>를 더하고 <b>맞춤 복지 연결</b>까지 잇습니다.</p>
+  </div>
+  <p class="src">울산 수치는 대부분 통계청·복지부·울산시 자료를 인용한 지역 언론 보도이며, 기사마다 기준 시점이 조금씩 다릅니다.</p>
+</section>
+
+<!-- 03 연구 근거 -->
+<section id="evidence">
+  <h2><small>03 연구 근거</small>다섯 편의 연구가 말하는 것</h2>
+  <p class="lead">각 연구를 눌러 자세한 내용을 볼 수 있습니다.</p>
+
+  <!-- 경북 -->
+  <details class="study" open>
+    <summary><span class="who">김유리·조자영·길건율 (2022), 『대구경북연구』 [2]</span>
+      <span class="claim">노인 10명 중 8명은 온라인 복지 신청서를 쓰지 못합니다</span></summary>
+    <div class="body">
+      <p>경북 8개 시·군의 노인복지관 이용 노인 <b>635명</b>을 조사했습니다(2021년). 정보에 <b>접근</b>하고, <b>이해</b>하고, <b>활용</b>하는 세 단계로 나눠 봤습니다.</p>
+
+      <div class="card" style="margin-top:10px">
+        <h3>휴대폰·인터넷으로 할 수 있나요? (n=625)</h3>
+        <div class="bars">
+          <div class="brow"><div class="lab"><span>인터넷 정보검색: 전혀 못 함</span><b>42.7%</b></div><div class="bar"><i class="y" style="width:42.7%"></i></div></div>
+          <div class="brow"><div class="lab"><span>복지서비스 검색: 전혀 못 함</span><b>57.1%</b></div><div class="bar"><i class="y" style="width:57.1%"></i></div></div>
+          <div class="brow"><div class="lab"><span>온라인 신청서 작성: 전혀 못 함</span><b>62.4%</b></div><div class="bar"><i class="r" style="width:62.4%"></i></div></div>
+        </div>
+        <p style="margin-top:12px;font-weight:700">온라인 신청서 작성, 응답 전체 분포</p>
+        <div class="stack">
+          <span style="width:62.4%;background:var(--alert)">전혀 못 함 62.4%</span>
+          <span style="width:19.2%;background:#e08a78">어려움 19.2%</span>
+          <span style="width:5.3%;background:#c9d2cf"></span>
+          <span style="width:8%;background:#7fb8a0"></span>
+          <span style="width:5.1%;background:var(--ok)"></span>
+        </div>
+        <div class="legend"><span><i style="background:var(--alert)"></i>전혀 못 함</span><span><i style="background:#e08a78"></i>어려움</span><span><i style="background:#c9d2cf"></i>보통 5.3%</span><span><i style="background:#7fb8a0"></i>가능 8.0%</span><span><i style="background:var(--ok)"></i>매우 잘 5.1%</span></div>
+        <p>신청서 작성은 '이용 어려움' 19.2%까지 더하면 <b>81.6%</b>가 하지 못합니다. 할 수 있다는 노인은 13.1%뿐입니다. 검색에서 신청 단계로 갈수록 활용력이 뚜렷하게 떨어집니다.</p>
+        <p class="src">표 4, p.59. 81.6%는 표의 두 값을 더한 수치입니다.</p>
+      </div>
+
+      <div class="card">
+        <h3>노인은 복지 정보를 어디서 얻나요?</h3>
+        <div class="bars">
+          <div class="brow"><div class="lab"><span>가족·친구·이웃</span><b>28.7%</b></div><div class="bar"><i style="width:28.7%"></i></div></div>
+          <div class="brow"><div class="lab"><span>텔레비전</span><b>21.7%</b></div><div class="bar"><i style="width:21.7%"></i></div></div>
+          <div class="brow"><div class="lab"><span>게시물(기관·복지관·아파트)</span><b>16.1%</b></div><div class="bar"><i style="width:16.1%"></i></div></div>
+          <div class="brow"><div class="lab"><span>공무원·사회복지사</span><b>9.9%</b></div><div class="bar"><i style="width:9.9%"></i></div></div>
+          <div class="brow"><div class="lab"><span>인터넷</span><b>4.3%</b></div><div class="bar"><i class="g" style="width:4.3%"></i></div></div>
+        </div>
+        <p>인터넷으로 정보를 얻는 비율은 어느 집단에서나 10% 이하였습니다. 대신 <b>사람</b>이 가장 중요한 통로입니다.</p>
+        <p class="src">표 2, p.58; 표 5, p.61</p>
+      </div>
+
+      <div class="card">
+        <h3>혼자 사는 노인은 더 어렵습니다</h3>
+        <table class="t">
+          <tr><th>디지털 활용 점수 (5점 만점)</th><th class="n">독거</th><th class="n">비독거</th></tr>
+          <tr><td>온라인 정보검색</td><td class="n">1.9</td><td class="n">3.0</td></tr>
+          <tr><td>복지서비스 검색</td><td class="n">1.6</td><td class="n">2.4</td></tr>
+          <tr><td>온라인 신청서 작성</td><td class="n">1.5</td><td class="n">2.0</td></tr>
+        </table>
+        <p>모든 항목에서 차이가 통계적으로 뚜렷했습니다(p&lt;.001). 기초생활수급 노인도 비수급 노인보다 점수가 낮았습니다(신청서 작성 1.5 대 1.8).</p>
+        <p>독거노인은 공무원·사회복지사를 통해 정보를 얻는 비율이 <b>16.0%</b>로, 함께 사는 노인(3.5%)의 4배가 넘습니다. 혼자 사는 노인에게는 <b>찾아오는 사람</b>이 곧 정보 통로입니다.</p>
+        <p class="src">표 8, p.63; 표 5, p.61</p>
+      </div>
+
+      <div class="quote">"정보에서 배제되는 것은 불편함이 아닌 불이익이 되는 현 시대에"<cite>김유리 외, 2022, p.51</cite></div>
+      <p>연구진은 고령·독거노인이 디지털 교육도, 정보를 전해 줄 사람도 모두 부족하다고 보고, <b>우편·전화처럼 직접 전하는 방식</b>과 찾아가는 교육, 원스톱 상담창구를 제안했습니다(p.63–65).</p>
+      <p class="src">한계: 복지관 이용 노인만 조사해서, 복지관에도 나오지 않는 고립 노인의 실제 사정은 더 나쁠 수 있습니다. 소득·학력은 조사하지 않았습니다.</p>
+    </div>
+  </details>
+
+  <!-- 보건사회연구 AI -->
+  <details class="study">
+    <summary><span class="who">김효주·홍석호·장은하 (2026), 『보건사회연구』 [3]</span>
+      <span class="claim">도움받을 사람이 없는 노인은 AI를 거의 쓰지 못하고, 교육만으로는 나아지지 않습니다</span></summary>
+    <div class="body">
+      <p>「2023 디지털정보격차 실태조사」 원자료에서 65세 이상 <b>1,239명</b>을 분석했습니다. 기기에 문제가 생겼을 때 누구에게 도움을 받는지에 따라 세 유형으로 나눴습니다.</p>
+      <div class="card" style="margin-top:10px">
+        <table class="t">
+          <tr><th></th><th class="n">스스로 해결형</th><th class="n">디지털 소외형</th><th class="n">조력자 활용형</th></tr>
+          <tr><td>비율</td><td class="n">32.8%</td><td class="n"><b>39.5%</b></td><td class="n">27.7%</td></tr>
+          <tr><td>AI 활용도 (10점 만점)</td><td class="n">0.5</td><td class="n"><b style="color:var(--alert)">0.1</b></td><td class="n">0.6</td></tr>
+          <tr><td>월소득 200만원 미만</td><td class="n">31.9%</td><td class="n"><b>62.1%</b></td><td class="n">30.9%</td></tr>
+          <tr><td>초등학교 졸업 이하</td><td class="n">18.2%</td><td class="n"><b>51.1%</b></td><td class="n">17.8%</td></tr>
+          <tr><td>평균 나이</td><td class="n">71.0세</td><td class="n"><b>74.2세</b></td><td class="n">70.7세</td></tr>
+          <tr><td>여성</td><td class="n">52.6%</td><td class="n"><b>62.4%</b></td><td class="n">50.7%</td></tr>
+        </table>
+        <p class="src">표 1·2, p.609–611. 200만원 미만 비율은 표의 두 소득 구간을 더한 수치입니다.</p>
+      </div>
+      <ul>
+        <li><b>가장 많은 노인이 '디지털 소외형'</b>입니다. 이들의 AI 활용도는 조력자를 활용하는 노인의 약 6분의 1입니다.</li>
+        <li>소외형은 <b>더 가난하고, 학력이 낮고, 나이가 많고, 여성이 많았습니다.</b> 연구진은 이를 사회 구조적 취약성이 디지털 환경에서 되풀이되는 것으로 해석했습니다(p.615).</li>
+        <li>다른 유형은 디지털 역량이 높을수록 AI를 더 썼지만, <b>소외형은 역량이 높아도 AI 활용이 늘지 않았습니다</b>(p.612–613).</li>
+      </ul>
+      <div class="quote">"단순한 집합 교육보다는 실질적인 인적 조력이 우선되어야 한다"<cite>김효주 외, 2026, p.616</cite></div>
+      <p>연구진은 찾아가는 1:1 동행, 음성 기반 서비스, 그리고 <b>기술 이용을 강제하지 않는 아날로그 방식의 병행</b>을 제안했습니다(p.616).</p>
+      <p class="src">한계: 복지 이용이 아니라 AI 서비스 이용을 측정했습니다. 회귀분석에서는 소득 자체의 효과가 유의하지 않았고, 소득 차이는 유형 구성에서만 나타났습니다.</p>
+    </div>
+  </details>
+
+  <!-- 허용창 -->
+  <details class="study">
+    <summary><span class="who">허용창·한경훈·김동진·문혜진 (2020), 『사회복지정책』 [4]</span>
+      <span class="claim">가난해도 기초생활보장을 받지 못하는 이유는 네 단계에 걸쳐 있습니다</span></summary>
+    <div class="body">
+      <p>서울의 비수급 빈곤층 <b>19명</b>(60세 이상 7명)을 심층면접해서, 왜 받지 못하는지를 단계별로 분석했습니다.</p>
+      <table class="t">
+        <tr><th>단계</th><th>무엇이 막나</th></tr>
+        <tr><td>① 진입</td><td>제도를 아예 모름. 탈락·중지된 이유를 몰라 스스로 대상이 아니라고 여김</td></tr>
+        <tr><td>② 선택</td><td>낙인. 공무원 방문이나 주변 시선에 자존심이 상함</td></tr>
+        <tr><td>③ 신청</td><td>복잡한 가정사 입증, 부양의무자(자녀) 동의서 받기, 긴 대기 기간</td></tr>
+        <tr><td>④ 결정</td><td>일시적 소득·재산 변동, 부양의무자 재산 때문에 탈락</td></tr>
+      </table>
+      <p class="src">p.153–160</p>
+      <div class="voice"><b>65세 여성, 수급이 중지된 이유를 듣지 못함</b>"안 알려주는데 (수급 중지 이유를) 내가 어떻게 알아."<span class="src" style="display:block">p.154</span></div>
+      <div class="voice"><b>73세 남성, 자녀 금융정보 동의서를 받지 못함</b>"애들 그런 것(금융정보 조회)까지 괴로움을 주고 싶지 않더라고."<span class="src" style="display:block">p.157</span></div>
+      <div class="voice"><b>같은 응답자, 결정까지 몇 달 걸린다는 말을 듣고</b>"에이 내버려 둬 버렸어."<span class="src" style="display:block">p.158</span></div>
+      <ul>
+        <li>신청 한 건에 필요한 서류가 평균 <b>11.1장</b>입니다(p.161, 박선미 2018 재인용).</li>
+        <li>연구진은 표적화된 홍보, 서류 간소화, 신청을 옆에서 도와주는 <b>신청지원서비스</b>를 제안했습니다(p.160–162).</li>
+      </ul>
+      <p class="src">한계: 19명의 질적 연구이고, 공무원 추천으로 모집해서 완전히 고립된 사람은 빠졌을 수 있습니다. 노인을 따로 분석하지는 않았습니다.</p>
+    </div>
+  </details>
+
+  <!-- KIHASA -->
+  <details class="study">
+    <summary><span class="who">김기태 외 (2025), 한국보건사회연구원 [5]</span>
+      <span class="claim">"신청주의는 과거 시대의 유물." 이제는 데이터로 먼저 감지해야 합니다</span></summary>
+    <div class="body">
+      <p>정부의 신청주의 개선 논의를 위해 한국보건사회연구원이 낸 보고서입니다(2025년 12월).</p>
+      <div class="card" style="margin-top:10px">
+        <h3>기초생활보장을 신청하지 않은 이유 (복수응답, 328명)</h3>
+        <div class="bars">
+          <div class="brow"><div class="lab"><span>제도를 잘 몰라서</span><b>56.1%</b></div><div class="bar"><i class="r" style="width:56.1%"></i></div></div>
+          <div class="brow"><div class="lab"><span>제도가 복잡해서(서류 등)</span><b>46.7%</b></div><div class="bar"><i class="y" style="width:46.7%"></i></div></div>
+          <div class="brow"><div class="lab"><span>시간이 없거나 움직이기 어려워서</span><b>27.1%</b></div><div class="bar"><i class="y" style="width:27.1%"></i></div></div>
+          <div class="brow"><div class="lab"><span>부양의무자 기준 때문에</span><b>21.7%</b></div><div class="bar"><i class="g" style="width:21.7%"></i></div></div>
+          <div class="brow"><div class="lab"><span>수급자가 되는 것이 싫어서</span><b>8.2%</b></div><div class="bar"><i class="g" style="width:8.2%"></i></div></div>
+        </div>
+        <p class="src">표 4-1, p.89 (손병돈 외 2019 재인용)</p>
+      </div>
+      <ul>
+        <li><b>기초연금:</b> 목표 수급률은 70%인데 실제는 매년 66~67%에 머뭅니다(2018~2023). 보고서는 이 차이의 상당 부분을 미신청으로 봅니다(p.111–112).
+          <svg class="chart" viewBox="0 0 320 150" role="img" aria-label="기초연금 수급률 2018년 67.1%, 2019년 66.7%, 2020년 66.7%, 2021년 67.6%, 2022년 67.4%, 2023년 67.0%, 목표 70%">
+            <line class="axis" x1="30" y1="130" x2="314" y2="130"/>
+            <line x1="30" y1="30" x2="314" y2="30" stroke="var(--alert)" stroke-dasharray="4 3"/>
+            <text x="312" y="24" text-anchor="end" style="fill:var(--alert);font-weight:700">목표 70%</text>
+            <text x="26" y="133" text-anchor="end">60%</text><text x="26" y="33" text-anchor="end">70%</text>
+            <g fill="var(--water)">
+              <rect x="42" y="59" width="32" height="71" rx="4"/><rect x="88" y="63" width="32" height="67" rx="4"/><rect x="134" y="63" width="32" height="67" rx="4"/>
+              <rect x="180" y="54" width="32" height="76" rx="4"/><rect x="226" y="56" width="32" height="74" rx="4"/><rect x="272" y="60" width="32" height="70" rx="4"/>
+            </g>
+            <g class="lbl" text-anchor="middle" style="font-size:10px">
+              <text class="lbl" x="58" y="54" text-anchor="middle">67.1</text><text class="lbl" x="104" y="58" text-anchor="middle">66.7</text><text class="lbl" x="150" y="58" text-anchor="middle">66.7</text>
+              <text class="lbl" x="196" y="49" text-anchor="middle">67.6</text><text class="lbl" x="242" y="51" text-anchor="middle">67.4</text><text class="lbl" x="288" y="55" text-anchor="middle">67.0</text>
+            </g>
+            <text x="58" y="144" text-anchor="middle">2018</text><text x="104" y="144" text-anchor="middle">2019</text><text x="150" y="144" text-anchor="middle">2020</text><text x="196" y="144" text-anchor="middle">2021</text><text x="242" y="144" text-anchor="middle">2022</text><text x="288" y="144" text-anchor="middle">2023</text>
+          </svg>
+          <span class="src" style="display:block">표 5-1, p.112. 세로축은 60%부터 시작합니다.</span></li>
+        <li><b>신청 창구:</b> 주요 복지사업 52개는 아직 읍면동에 직접 가야만 신청할 수 있습니다(p.182).</li>
+        <li><b>국민 인식:</b> 필요할 때 공적 지원을 받지 못할 것이라는 한국인 응답이 74%였습니다(OECD 2020, p.90).</li>
+        <li><b>원인 진단:</b> 엄격한 선별과 복잡한 절차가 '학습된 포기'와 '비자발적 미신청'을 낳는다고 봅니다(요약 p.2). 제도가 복잡해질수록 정보 접근성이 낮은 고령층에 불리합니다(p.138).</li>
+      </ul>
+      <div class="quote">"신청주의란 개인책임을 강조할 수밖에 없었던 과거 시대의 유물"<cite>김기태 외, 2025, p.200</cite></div>
+      <p><b>보고서가 제안하는 방향</b>은 이 프로젝트와 같습니다.</p>
+      <ul>
+        <li>'신청 후 조사'에서 벗어나 <b>데이터 변화를 먼저 감지해 대응</b>하는 체계로 전환(p.163)</li>
+        <li>위기정보가 들어오면 AI가 긴급복지 신청을 만들고 <b>담당자에게 알림</b>(p.188)</li>
+        <li>거동이 불편한 고령자에게 <b>공무원 직권신청</b> 강화, 65세가 되면 기초연금 신청 적극 안내(p.184)</li>
+        <li>AI는 서류 행정을 줄이는 데 쓰고, <b>최종 결정은 복지 담당자</b>가 하며, 시범사업으로 검증(p.198)</li>
+      </ul>
+      <p class="src">주의: 보고서는 공적 데이터만으로 위기를 제때 잡기 어렵고, 발굴은 제도 개편을 대신할 수 없는 보완책이라고 강조합니다(p.56, 157). 장마다 다른 연구자가 썼고 통일된 결론을 내지 않았다고 밝힙니다.</p>
+    </div>
+  </details>
+
+  <!-- Schou & Pors -->
+  <details class="study">
+    <summary><span class="who">Schou & Pors (2019), Social Policy &amp; Administration [6]</span>
+      <span class="claim">복지를 디지털로 바꾸자, 가장 어려운 사람이 통계 뒤로 숨었습니다</span></summary>
+    <div class="body">
+      <p>덴마크는 2014년부터 15세 이상 모든 시민이 공공기관 우편을 디지털 우편함(Digital Post)으로 받도록 의무화했습니다. 연구진은 시민서비스센터를 관찰하고(약 80시간), 일선 직원 17명을 면담했습니다.</p>
+      <ul>
+        <li>디지털 우편 등록률은 <b>90%</b>를 넘었지만(2018), 등록만 되어 있고 <b>실제로는 쓰지 못하는 사람</b>이 가장 크고 손이 많이 가는 집단이었습니다(p.8–9, 15).</li>
+        <li>그 안에는 가난한 연금 수급자, 장애인, 이민자, 노숙인, 실업자 같은 <b>사회적 취약층</b>이 모여 있었습니다(p.16–19). 반면 자원이 있는 노인은 종이 우편 면제를 스스로 신청해 빠져나갔습니다(p.15).</li>
+        <li>디지털 우편은 법적 효력이 있어서, 열어 보지 못하면 <b>복지급여를 잃을 위험</b>이 있었습니다(p.18).</li>
+        <li>직원은 민원을 처리해 주는 사람에서 <b>디지털 사용법을 가르치는 사람</b>으로 바뀌었고, 시민의 생활 문제를 상담할 시간이 줄었습니다(p.12–14, 18).</li>
+      </ul>
+      <div class="quote">"Formally included, but excluded in practice."<br>형식적으로는 포함되었지만, 실제로는 배제되었다.<cite>Schou &amp; Pors, preprint p.21</cite></div>
+      <div class="voice"><b>덴마크 시민서비스센터 관리자 (재인용)</b>"We sometimes find ourselves in contact with a citizen too late."<br>때로 우리는 너무 늦게서야 시민과 연락이 닿는다.<span class="src" style="display:block">preprint p.18</span></div>
+      <p class="src">쪽수는 사전 인쇄본(preprint) 기준입니다. 덴마크처럼 디지털화를 강하게 밀어붙인 특수 사례이고, 시민 본인이 아니라 직원을 면담한 연구입니다.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 03 빈틈 -->
+<section id="gap">
+  <h2><small>04 빈틈</small>신청해야 받는 복지, 사후에 찾는 발굴</h2>
+  <div class="quote">우리 복지는 <u>신청해야</u> 받을 수 있습니다. 그런데 온라인 신청서를 쓸 수 있는 노인은 8명 중 1명꼴이고, 신청하지 않은 사람의 절반 이상이 '제도를 잘 몰라서'를 이유로 꼽았습니다 [2][5].</div>
+  <div class="vs">
+    <div class="old"><h3>지금</h3>단전·단수·체납처럼 <b>이미 벌어진 위기</b>를 보고 찾아냅니다. 울산 남구는 전기 데이터로만 안부를 확인합니다 [7].</div>
+    <div class="new"><h3>물빛안부</h3>전기와 수도의 <b>생활 패턴 변화</b>를 함께 보고, 위기가 커지기 전에 <b>사람이 먼저</b> 찾아갑니다.</div>
+  </div>
+</section>
+
+<!-- 04 아이디어 -->
+<section id="idea">
+  <h2><small>05 아이디어</small>전기와 수도를 함께 보면 상황이 보입니다</h2>
+  <p class="lead">하나만 보면 "이상하다"까지만 알 수 있습니다. 둘을 겹쳐 보면 <b>무슨 일인지</b> 짐작할 수 있습니다.</p>
+  <div class="key">
+    <b>예: 같은 "수도 0"이라도</b>
+    <div class="row"><span class="chip l">전기 켜진 채 그대로</span><span class="chip w">수도 하루째 0</span></div>
+    <div class="row"><span class="chip a">→ 집 안에서 쓰러졌을 가능성: 당일 긴급 확인</span></div>
+    <div class="row" style="margin-top:12px"><span class="chip l">전기도 대기 수준</span><span class="chip w">수도 0</span></div>
+    <div class="row"><span class="chip" style="background:#eef0ef">→ 외출·입원 가능성: 안부 확인</span></div>
+  </div>
+
+  <ol class="flow">
+    <li><b>감지</b>가구마다 평소 패턴을 익히고, 그 패턴에서 벗어나는 변화를 찾습니다.</li>
+    <li><b>설명</b>"3일째 아침 수도 사용 없음"처럼 <b>이유를 문장으로</b> 보여줍니다.</li>
+    <li><b>확인</b>담당자가 전화·방문으로 확인합니다. 최종 판단은 사람이 합니다.</li>
+    <li><b>연결</b>상황에 맞는 복지 프로그램을 자격 판단과 함께 추천하고, <b>신청까지 담당자가 돕고</b> 결과를 기록합니다.</li>
+  </ol>
+  <p class="src">노인이 앱을 설치하거나 무언가를 입력할 필요가 없습니다. 평소처럼 지내기만 하면 됩니다.</p>
+</section>
+
+<!-- 05 맞춤 연결 -->
+<section id="match">
+  <h2><small>06 맞춤 연결</small>신호 8가지 → 맞춤 복지</h2>
+  <p class="lead">위험을 알리는 데서 끝나지 않고, <b>필요한 복지까지</b> 이어줍니다. 항목을 눌러 보세요.</p>
+
+  <details><summary><span class="lv r">긴급</span>쓰러짐 의심</summary><div class="body">
+    <div class="sig"><span>⚡ 전기 켜진 채 변화 없음</span><span>💧 수도 24시간 0</span></div>
+    <div class="to"><b>→</b> 즉시 안부 확인, 응급안전안심서비스, 노인맞춤돌봄서비스</div></div></details>
+  <details><summary><span class="lv y">주의</span>부재·입원</summary><div class="body">
+    <div class="sig"><span>⚡ 대기전력 수준</span><span>💧 0 (48시간)</span></div>
+    <div class="to"><b>→</b> 안부 확인, 입원이면 퇴원환자 통합돌봄 연계</div></div></details>
+  <details><summary><span class="lv y">주의</span>난방 의존·화재 위험</summary><div class="body">
+    <div class="sig"><span>⚡ 겨울철 급증</span><span>💧 정상</span></div>
+    <div class="to"><b>→</b> 에너지바우처, 긴급복지 동절기 연료비, 화재감지기·가스타이머콕</div></div></details>
+  <details><summary><span class="lv y">주의</span>폭염 취약</summary><div class="body">
+    <div class="sig"><span>⚡ 여름철 매우 낮음</span><span>💧 정상</span></div>
+    <div class="to"><b>→</b> 무더위쉼터 안내, 폭염 안부 확인, 에너지바우처</div></div></details>
+  <details><summary><span class="lv y">주의</span>경제적 위축</summary><div class="body">
+    <div class="sig"><span>⚡ 매우 적게 씀</span><span>💧 매우 적게 씀 (1개월)</span></div>
+    <div class="to"><b>→</b> 기초생활보장 신청 안내, 긴급복지지원, 수도요금 감면</div></div></details>
+  <details><summary><span class="lv g">관찰</span>자기돌봄 저하</summary><div class="body">
+    <div class="sig"><span>⚡ 정상</span><span>💧 몇 주에 걸쳐 감소</span></div>
+    <div class="to"><b>→</b> 보건소 방문건강관리, 노인맞춤돌봄 특화서비스</div></div></details>
+  <details><summary><span class="lv g">관찰</span>야간 활동 증가</summary><div class="body">
+    <div class="sig"><span>⚡ 밤 사용 증가</span><span>💧 밤 사용 증가</span></div>
+    <div class="to"><b>→</b> 치매안심센터 조기검진, 방문건강관리</div></div></details>
+  <details><summary><span class="lv g">관찰</span>누수 의심</summary><div class="body">
+    <div class="sig"><span>⚡ 정상</span><span>💧 새벽에도 계속 흐름</span></div>
+    <div class="to"><b>→</b> 노후 옥내급수관 개량 지원, 주거환경 개선</div></div></details>
+
+  <p class="src">감지 기준은 시연용 초안입니다. 수돗물 사용이 3일 중단되면 이상 신호로 보는 고양시 사례 [8]를 참고했고, 시범 운영 결과로 조정합니다.</p>
+</section>
+
+<!-- 06 설계 근거 -->
+<section id="design">
+  <h2><small>07 설계 근거</small>연구가 말한 것을 이렇게 반영했습니다</h2>
+  <div class="map">
+    <div class="m"><div class="f">노인 81.6%가 온라인 신청서를 쓰지 못한다 [2]</div><div class="a">노인에게 앱을 쓰게 하지 않습니다. 담당자가 찾아가서 <b>신청까지 돕습니다.</b></div></div>
+    <div class="m"><div class="f">노인은 사람을 통해 정보를 얻고, 독거노인은 공무원·사회복지사에게 의존한다 [2]</div><div class="a">알림은 노인이 아니라 <b>담당자에게</b> 갑니다. 연결의 마지막은 언제나 사람입니다.</div></div>
+    <div class="m"><div class="f">디지털 소외형은 교육으로 역량이 올라도 활용이 늘지 않는다 [3]</div><div class="a">노인의 디지털 능력에 기대지 않고, <b>평소 생활 데이터</b>만으로 신호를 찾습니다.</div></div>
+    <div class="m"><div class="f">제도를 몰라서, 탈락 이유를 몰라서 포기한다 [4][5]</div><div class="a">추천 카드에 <b>자격 판단과 이유</b>를 함께 보여 줘서, 담당자가 바로 설명할 수 있게 합니다.</div></div>
+    <div class="m"><div class="f">데이터 변화를 먼저 감지하되 최종 결정은 담당자가 [5]</div><div class="a">시스템은 후보만 제시하고, 담당자가 확인·판단·기록합니다.</div></div>
+    <div class="m"><div class="f">등록 통계상으로는 포함돼도 실제로는 배제된다 [6]</div><div class="a">서류상 상태가 아니라 <b>실제 생활 신호</b>를 봅니다.</div></div>
+  </div>
+</section>
+
+<!-- 07 시연 -->
+<section id="demo">
+  <h2><small>08 시연</small>담당자 화면</h2>
+  <div class="video">시연 영상 자리<br>(경보 목록 → 가구 상세 → 추천 카드 → 확인 기록)</div>
+</section>
+
+<!-- 08 실현 가능성 -->
+<section id="real">
+  <h2><small>09 실현 가능성</small>지금 시작할 수 있습니다</h2>
+  <div class="steps">
+    <div class="step"><em>1단계</em><b>수도</b>: 지자체 상수도 원격검침 데이터로, 동의한 독거노인 가구에서 시범 운영합니다.</div>
+    <div class="step"><em>2단계</em><b>전기</b>: 한전과 협약해 전기 데이터를 연계합니다. 울산 남구가 이미 전력 데이터로 안부를 확인하고 있습니다 [7].</div>
+    <div class="step"><em>3단계</em><b>행정</b>: 사회보장정보시스템과 연계해 수급 여부 확인과 연결 기록을 자동화합니다.</div>
+    <div class="step"><em>상시</em><b>복지 정보</b>: 행정안전부 「대한민국 공공서비스(혜택) 정보」 공개 API로 프로그램 정보와 지원 조건을 늘 최신으로 유지합니다 [9].</div>
+  </div>
+  <p class="src">정부 연구도 같은 방향을 제안합니다. 데이터 변화의 선제 감지, 담당자 알림, 고령자 직권신청 강화가 그것입니다 [5].</p>
+</section>
+
+<!-- 09 원칙 -->
+<section id="ethics">
+  <h2><small>10 원칙</small>감시가 아니라 돌봄입니다</h2>
+  <ul class="principles">
+    <li><b>동의한 가구만</b> 대상으로 하고, 원하지 않으면 언제든 그만둘 수 있습니다.</li>
+    <li>추천은 후보일 뿐, <b>최종 판단은 담당자</b>가 합니다.</li>
+    <li>모든 경보에 <b>근거 데이터와 이유</b>를 함께 보여줍니다.</li>
+    <li>이름 대신 가명을 쓰고, <b>권한이 있는 담당자만</b> 상세 정보를 봅니다.</li>
+    <li>방문은 '조사'가 아니라 <b>안부 인사</b>로 시작합니다. 낙인을 피합니다 [4].</li>
+    <li>자동으로 신청하지 않고 <b>상담 후 함께 결정</b>합니다. 예를 들어 기초연금을 받으면 생계급여가 줄 수 있어서, 일부러 신청하지 않는 노인도 있습니다 [5].</li>
+  </ul>
+  <div class="warn"><b>한계도 분명합니다.</b> 데이터로 모든 위기를 잡을 수는 없고, 발굴은 제도 개선을 대신하지 못하는 보완책입니다 [5]. 그래서 물빛안부는 사람의 손이 닿는 시간을 앞당기는 도구를 목표로 합니다.</div>
+</section>
+
+<!-- 참고문헌 -->
+<section id="refs">
+  <h2><small>참고문헌</small>근거 자료</h2>
+  <ol class="refs">
+    <li>과학기술정보통신부·한국지능정보사회진흥원 (2026). 「2025 디지털정보격차 실태조사」 결과 발표. <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=278528">KDI 경제정보센터</a></li>
+    <li>김유리·조자영·길건율 (2022). 경북 노인의 사회서비스 정보접근성 실태 및 개선방안 연구: 노인 특성에 따른 정보접근성 차이를 중심으로. 『대구경북연구』, 21(1), 49–68. <a href="https://doi.org/10.23029/jdgs.2022.21.1.49">doi</a></li>
+    <li>김효주·홍석호·장은하 (2026). 노인의 디지털 정보화 수준이 인공지능 서비스 활용도에 미치는 영향: 디지털 조력자 유형 비교를 중심으로. 『보건사회연구』, 46(1), 602–621. <a href="http://dx.doi.org/10.15709/hswr.2026.46.1.602">doi</a></li>
+    <li>허용창·한경훈·김동진·문혜진 (2020). 국민기초생활보장제도의 비수급 원인에 관한 질적 연구: 동태적 모델에 기반을 둔 틀분석. 『사회복지정책』, 47(1), 143–167. <a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002574813">KCI</a></li>
+    <li>김기태 외 (2025). 「복지급여 신청주의 개선을 위한 연구」. 한국보건사회연구원 연구보고서(수시) 2025-09. <a href="https://doi.org/10.23060/kihasa.b.2025.09">doi</a></li>
+    <li>Schou, J., &amp; Pors, A. S. (2019). Digital by default? A qualitative study of exclusion in digitalised welfare. <i>Social Policy &amp; Administration</i>. <a href="https://doi.org/10.1111/spol.12470">doi</a></li>
+    <li>울산 남구 'AI 안부든든 서비스' 보도. <a href="https://www.news1.kr/local/ulsan/5320310">뉴스1</a></li>
+    <li>고양시 수도 스마트미터링 고독사 예방 보도. <a href="https://www.hankookilbo.com/news/article/A2022040416070005366">한국일보</a></li>
+    <li>행정안전부_대한민국 공공서비스(혜택) 정보 API. <a href="https://www.data.go.kr/data/15113968/openapi.do">공공데이터포털</a></li>
+    <li>울산 고령인구 21만명…고령화 속도 '전국 1위' (국가데이터처 「2026 고령자 통계」 인용). <a href="https://www.iusm.co.kr/news/articleView.html?idxno=1068669">울산매일</a>; 울산 2045년엔 10명 중 4명이 65세이상. <a href="https://www.ksilbo.co.kr/news/articleView.html?idxno=1073142">경상일보</a></li>
+    <li>울산 초고령사회 임박…읍·면·동별 인구구조 격차 극심. <a href="https://www.ulsanpress.net/news/articleView.html?idxno=584253">울산신문</a></li>
+    <li>울산 1인가구 비중 낮지만 장·노년층이 다수. <a href="https://www.ksilbo.co.kr/news/articleView.html?idxno=1015673">경상일보</a></li>
+    <li>"울산 5년새 고독사 290명…예방 정책을". <a href="https://www.ksilbo.co.kr/news/articleView.html?idxno=1028823">경상일보</a></li>
+    <li>울산 자살률 전국 4위···촘촘한 예방망 '시급'. <a href="https://www.iusm.co.kr/news/articleView.html?idxno=1053625">울산매일</a></li>
+    <li>울산 시민 67% "노인 의료서비스 확대" (2026 울산시 사회조사). <a href="https://view.asiae.co.kr/article/2026112409325622011">아시아경제</a></li>
+    <li>[지방소멸 경고등] 산업도시도 예외 없네 (울산 동구). <a href="https://www.hankyung.com/article/202406224107Y">한국경제</a>; 조선업 초호황 '지역 환원' 실험대 오른 울산 동구. <a href="https://www.usjournal.kr/news/newsview.php?ncode=1065583595364981">울산저널</a></li>
+    <li>"울산 울주군 경로당 부식비·급식도우미 처우 개선 시급". <a href="https://www.ulsanpress.net/news/articleView.html?idxno=584104">울산신문</a></li>
+    <li>울산 '나혼산' 9년새 4만명 늘어···고령층 상대적 빈곤 심각. <a href="https://www.iusm.co.kr/news/articleView.html?idxno=1053246">울산매일</a></li>
+  </ol>
+</section>
+
+<footer>
+  물빛안부 (가칭) · 공모전 출품작<br>
+  팀 정보 자리
+</footer>
+
+</main>
+</body>
+</html>
