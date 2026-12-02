@@ -117,6 +117,41 @@
   .donutwrap svg{width:110px;flex-shrink:0}
   .pin{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin-top:10px;font-size:14px}
   .pin b{background:var(--water);color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;height:fit-content}
+  /* infographic */
+  .ig{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;margin-top:24px;box-shadow:0 2px 10px rgba(31,79,116,.06)}
+  .ig .ig-head{text-align:center;margin-bottom:12px}
+  .ig .ig-head h2{margin:0}
+  .ig-block{border-radius:16px;padding:14px}
+  .ig-block.why{background:var(--alert-soft)}.ig-block.how{background:var(--water-soft)}.ig-block.base{background:var(--ok-soft)}
+  .ig-label{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+  .why .ig-label{background:var(--alert)}.how .ig-label{background:var(--water)}.base .ig-label{background:var(--ok)}
+  .ig-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ig-nums div{background:#fff;border-radius:12px;padding:10px;text-align:center}
+  .ig-nums b{display:block;font-size:24px;line-height:1.15;color:var(--alert)}
+  .ig-nums b em{font-style:normal;font-size:15px}
+  .ig-nums span{display:block;font-size:12px;color:var(--sub);line-height:1.4;margin-top:3px}
+  .ig-msg{font-size:14px;font-weight:700;text-align:center;margin-top:10px}
+  .ig-arrow{text-align:center;color:var(--sub);font-size:18px;line-height:1;margin:6px 0}
+  ol.ig-flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  ol.ig-flow li{background:#fff;border-radius:12px;padding:10px 4px;text-align:center;position:relative}
+  ol.ig-flow li:not(:last-child)::after{content:"›";position:absolute;right:-7px;top:50%;transform:translateY(-50%);z-index:1;
+      font-size:20px;font-weight:900;color:var(--water)}
+  ol.ig-flow i{display:block;font-style:normal;font-size:22px;line-height:1.2}
+  ol.ig-flow b{display:block;font-size:13px;margin-top:4px;line-height:1.3}
+  ol.ig-flow span{display:block;font-size:11px;color:var(--sub);line-height:1.35;margin-top:3px}
+  .ig-ex{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+  .ig-ex .t{font-weight:800;color:var(--sub);margin-right:2px}
+  .ig-ex .c{border-radius:99px;padding:2px 9px;font-weight:700;font-size:12.5px}
+  .ig-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ig-cols div{background:#fff;border-radius:12px;padding:10px 8px;font-size:12px;line-height:1.45;color:var(--sub)}
+  .ig-cols b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+  .ig-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+  .ig-foot span{font-size:12.5px;font-weight:700;background:#f0f3f2;border-radius:99px;padding:4px 11px}
+  @media (max-width:420px){
+    ol.ig-flow{grid-template-columns:1fr 1fr;gap:8px}
+    ol.ig-flow li:nth-child(2)::after{content:none}
+    .ig-cols{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -128,10 +163,57 @@
 </header>
 
 <nav class="toc">
-  <a href="#problem">문제</a><a href="#ulsan">왜 울산인가</a><a href="#evidence">연구 근거</a><a href="#gap">빈틈</a><a href="#idea">아이디어</a><a href="#match">맞춤 연결</a><a href="#design">설계 근거</a><a href="#demo">시연</a><a href="#real">실현 가능성</a><a href="#ethics">원칙</a><a href="#refs">참고문헌</a>
+  <a href="#overview">한눈에</a><a href="#problem">문제</a><a href="#ulsan">왜 울산인가</a><a href="#evidence">연구 근거</a><a href="#gap">빈틈</a><a href="#idea">아이디어</a><a href="#match">맞춤 연결</a><a href="#design">설계 근거</a><a href="#demo">시연</a><a href="#real">실현 가능성</a><a href="#ethics">원칙</a><a href="#refs">참고문헌</a>
 </nav>
 
 <main>
+
+<!-- 00 한눈에 보기 (인포그래픽) -->
+<section id="overview" class="ig" aria-label="물빛안부 한눈에 보기">
+  <div class="ig-head"><h2><small>한눈에 보기</small>물빛안부를 한 장으로</h2></div>
+
+  <div class="ig-block why">
+    <span class="ig-label">왜 필요한가</span>
+    <div class="ig-nums">
+      <div><b>2.8<em>배</em></b><span>울산 노인 인구 16년 증가<br>(전국 2.1배, 증가 속도 1위)</span></div>
+      <div><b>2028<em>년</em></b><span>울산 초고령사회 진입 전망</span></div>
+      <div><b>8명 중 1명</b><span>온라인 복지 신청서를<br>쓸 수 있는 노인</span></div>
+      <div><b>56.1%</b><span>복지를 신청하지 않은 이유<br>1위 '제도를 잘 몰라서'</span></div>
+    </div>
+    <p class="ig-msg">복지는 신청해야 받는데, 가장 필요한 노인은 신청 창구에 닿기 어렵습니다.</p>
+  </div>
+
+  <div class="ig-arrow" aria-hidden="true">▼</div>
+
+  <div class="ig-block how">
+    <span class="ig-label">어떻게 해결하나</span>
+    <ol class="ig-flow">
+      <li><i aria-hidden="true">💧⚡</i><b>생활 데이터</b><span>수도·전기<br>사용 패턴</span></li>
+      <li><i aria-hidden="true">🔍</i><b>신호 8가지</b><span>쓰러짐·난방<br>경제적 위축 등</span></li>
+      <li><i aria-hidden="true">📞</i><b>담당자 확인</b><span>전화·방문<br>판단은 사람이</span></li>
+      <li><i aria-hidden="true">🤝</i><b>맞춤 복지</b><span>13개 프로그램<br>신청까지 지원</span></li>
+    </ol>
+    <div class="ig-ex"><span class="t">예</span>
+      <span class="c" style="background:var(--water-soft);color:#1d5c8f">💧 수도 24시간 0</span>+
+      <span class="c" style="background:var(--light-soft);color:#8a5d00">⚡ 전기 켜진 채 그대로</span>→
+      <span class="c" style="background:var(--alert-soft);color:var(--alert)">쓰러짐 의심, 즉시 안부 확인</span>
+    </div>
+  </div>
+
+  <div class="ig-arrow" aria-hidden="true">▼</div>
+
+  <div class="ig-block base">
+    <span class="ig-label">왜 할 수 있나</span>
+    <div class="ig-cols">
+      <div><b>📚 연구 근거</b>실태조사·논문·국책 보고서가 "찾아가는 연결"을 제안</div>
+      <div><b>⚖️ 법적 근거</b>수도·전기 사용량 변화가 이미 위기가구 발굴 정보로 법령에 있음</div>
+      <div><b>🪜 단계 도입</b>수도 시범 → 전기 연계 → 행정 시스템 연계</div>
+    </div>
+  </div>
+
+  <div class="ig-foot"><span>✓ 동의한 가구만</span><span>✓ 최종 판단은 사람</span><span>✓ 감시가 아니라 돌봄</span></div>
+  <p class="src" style="text-align:center">수치 출처는 아래 각 섹션과 참고문헌에 있습니다.</p>
+</section>
 
 <!-- 01 문제 -->
 <section id="problem">
