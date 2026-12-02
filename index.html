@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>물빛안부 | 전기·수도로 먼저 찾아가는 노인 복지</title>
+<title>독거노인 생활안전 서비스 | 전기·수도로 먼저 찾아가는 노인 복지</title>
 <meta name="description" content="독거노인 가구의 전기·수도 사용 패턴으로 위기를 먼저 알아채고, 맞춤 복지 프로그램까지 연결하는 복지 담당자용 대시보드">
 <style>
   :root{
@@ -170,28 +170,55 @@
   .ig-icons div{background:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-size:11.5px;color:var(--sub);line-height:1.4}
   .ig-icons svg{width:46px;margin:0 auto 4px}
   .ig-icons b{display:block;color:var(--ink);font-size:13px}
+  /* 운영·시연 (2026-12-02 추가) */
+  .hero .name{font-size:18px;font-weight:800;letter-spacing:-.2px;margin:-4px 0 10px;opacity:1}
+  .op{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+  .op h3{font-size:15.5px;margin-bottom:8px}
+  .op svg{display:block;width:100%;height:auto}
+  .op svg text{font-family:inherit}
+  .phones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .phone{border:3px solid #2a3633;border-radius:22px;padding:10px 8px 12px;background:#f3f5f4}
+  .phone .top{text-align:center;font-size:11.5px;color:var(--sub);margin-bottom:8px;line-height:1.35}
+  .phone .top b{display:block;color:var(--ink);font-size:13px}
+  .bub{background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 9px;font-size:12.5px;line-height:1.45;margin-bottom:7px}
+  .bub.hl{border-color:var(--alert)}.bub.ok{border-color:var(--ok)}
+  .bub small{display:block;color:var(--sub);font-size:10.5px;margin-top:3px}
+  .scr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+  .scr .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .scr .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .scr .two div{background:#f5f7f6;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5}
+  .pc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+  .pc .t{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5px}
+  .pc .w{font-size:12.5px;color:var(--sub);margin-top:2px}
+  .pc .bt{display:flex;gap:6px;margin-top:6px}
+  .pc .bt span{font-size:11.5px;border:1px solid #b9c3bf;border-radius:6px;padding:1px 8px}
+  .pc .bt span.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .bdg{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .bdg.y{background:var(--light-soft);color:#8a5d00}.bdg.b{background:var(--water-soft);color:#1d5c8f}.bdg.r{background:var(--alert-soft);color:var(--alert)}
+  @media (max-width:420px){.phones{grid-template-columns:1fr}.scr .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <span class="tag">복지 담당자용 위기 감지·복지 연계 대시보드</span>
+  <span class="tag">복지 담당자용 위기 감지·복지 연계 시스템</span>
+  <p class="name">독거노인 생활안전 서비스</p>
   <h1><span class="w">물</span>과 <span class="l">빛</span>으로<br>먼저 묻는 안부</h1>
   <p>독거노인 가구의 <b>전기·수도 사용 패턴</b>에서 이상 신호를 먼저 알아채고, 그 상황에 맞는 <b>복지 프로그램</b>까지 연결합니다.</p>
 </header>
 
 <nav class="toc">
-  <a href="#overview">한눈에</a><a href="#problem">문제</a><a href="#ulsan">왜 울산인가</a><a href="#evidence">연구 근거</a><a href="#gap">빈틈</a><a href="#idea">아이디어</a><a href="#match">맞춤 연결</a><a href="#design">설계 근거</a><a href="#demo">시연</a><a href="#real">실현 가능성</a><a href="#ethics">원칙</a><a href="#refs">참고문헌</a>
+  <a href="#overview">한눈에</a><a href="#problem">문제</a><a href="#ulsan">왜 울산인가</a><a href="#evidence">연구 근거</a><a href="#gap">빈틈</a><a href="#idea">아이디어</a><a href="#match">맞춤 연결</a><a href="#ops">운영</a><a href="#design">설계 근거</a><a href="#demo">시연</a><a href="#real">실현 가능성</a><a href="#ethics">원칙</a><a href="#refs">참고문헌</a>
 </nav>
 
 <main>
 
 <!-- 00 한눈에 보기 (인포그래픽) -->
-<section id="overview" class="ig" aria-label="물빛안부 한눈에 보기">
+<section id="overview" class="ig" aria-label="독거노인 생활안전 서비스 한눈에 보기">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="ig-p" viewBox="0 0 12 18"><circle cx="6" cy="4" r="3.4"/><path d="M0.5 18 Q0.5 9 6 9 Q11.5 9 11.5 18Z"/></symbol>
   </defs></svg>
-  <div class="ig-head"><h2><small>한눈에 보기</small>물빛안부를 한 장으로</h2></div>
+  <div class="ig-head"><h2><small>한눈에 보기</small>독거노인 생활안전 서비스를 한 장으로</h2></div>
 
   <div class="ig-block why">
     <span class="ig-label">왜 필요한가</span>
@@ -460,7 +487,7 @@
       <b>동구</b><span>조선업 은퇴 세대와 인구 유출. 이웃의 돌봄망이 약해지고 있습니다.</span>
       <b>울주군</b><span>초고령 농촌. 면 지역 노인은 복지 정보를 이해하기 가장 어려워했습니다 [2].</span>
     </div>
-    <p style="font-size:14.5px">울산 남구는 이미 <b>전기</b> 데이터로 안부를 확인하고 있습니다 [7]. 물빛안부는 여기에 <b>수도</b>를 더하고 <b>맞춤 복지 연결</b>까지 잇습니다.</p>
+    <p style="font-size:14.5px">울산 남구는 이미 <b>전기</b> 데이터로 안부를 확인하고 있습니다 [7]. 이 서비스는 여기에 <b>수도</b>를 더하고 <b>맞춤 복지 연결</b>까지 잇습니다.</p>
   </div>
   <p class="src">울산 수치는 대부분 통계청·복지부·울산시 자료를 인용한 지역 언론 보도이며, 기사마다 기준 시점이 조금씩 다릅니다.</p>
 </section>
@@ -659,7 +686,7 @@
   <div class="quote">우리 복지는 <u>신청해야</u> 받을 수 있습니다. 그런데 온라인 신청서를 쓸 수 있는 노인은 8명 중 1명꼴이고, 신청하지 않은 사람의 절반 이상이 '제도를 잘 몰라서'를 이유로 꼽았습니다 [2][5].</div>
   <div class="vs">
     <div class="old"><h3>지금</h3>단전·단수·체납처럼 <b>이미 벌어진 위기</b>를 보고 찾아냅니다. 울산 남구는 전기 데이터로만 안부를 확인합니다 [7].</div>
-    <div class="new"><h3>물빛안부</h3>전기와 수도의 <b>생활 패턴 변화</b>를 함께 보고, 위기가 커지기 전에 <b>사람이 먼저</b> 찾아갑니다.</div>
+    <div class="new"><h3>생활안전 서비스</h3>전기와 수도의 <b>생활 패턴 변화</b>를 함께 보고, 위기가 커지기 전에 <b>사람이 먼저</b> 찾아갑니다.</div>
   </div>
 </section>
 
@@ -717,9 +744,79 @@
   <p class="src">감지 기준은 시연용 초안입니다. 수돗물 사용이 3일 중단되면 이상 신호로 보는 고양시 사례 [8]를 참고했고, 시범 운영 결과로 조정합니다.</p>
 </section>
 
+<!-- 06-2 운영 구조 -->
+<section id="ops">
+  <h2><small>07 운영</small>누가, 언제 찾아가나</h2>
+  <p class="lead">현장 안부는 <b>민간 위탁 안부확인요원</b>이, 판단과 복지 연계는 <b>주민센터 공무원</b>이 맡습니다. 환경미화를 대행업체에 맡기는 것처럼 구·군이 위탁하는 구조입니다 [가정].</p>
+
+  <div class="op">
+    <h3>역할 나누기</h3>
+    <svg viewBox="0 0 340 300" role="img" aria-label="경보가 뜨면 통합관제센터가 안부확인요원을 보내고, 요원의 현장 기록이 공무원에게 전달되어 공무원이 판단하고 복지를 연계한다">
+      <defs><marker id="op-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#5b6b66"/></marker></defs>
+      <rect x="110" y="4" width="120" height="40" rx="12" fill="#fbe9e6"/>
+      <circle cx="132" cy="24" r="10" fill="#c8452f"/><text x="132" y="29" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">!</text>
+      <text x="148" y="22" font-size="12.5" font-weight="800" fill="#1d2a26">경보 발생</text><text x="148" y="36" font-size="10.5" fill="#5b6b66">R1~R8</text>
+      <path d="M150 46 L80 74" stroke="#5b6b66" stroke-width="2" marker-end="url(#op-a)"/>
+      <path d="M190 46 L260 74" stroke="#5b6b66" stroke-width="2" marker-end="url(#op-a)"/>
+      <!-- 위탁 -->
+      <rect x="4" y="78" width="158" height="150" rx="14" fill="#e6f1fa"/>
+      <text x="83" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#1d5c8f">민간 위탁 (B2C)</text>
+      <rect x="16" y="106" width="134" height="30" rx="8" fill="#fff"/><text x="83" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d2a26">통합관제센터 · 24시간</text>
+      <path d="M83 138 V148" stroke="#2f7fc1" stroke-width="2" marker-end="url(#op-a)"/>
+      <circle cx="40" cy="168" r="8" fill="#2f7fc1"/><path d="M28 196 Q28 178 40 178 Q52 178 52 196Z" fill="#2f7fc1"/>
+      <text x="60" y="166" font-size="12" font-weight="800" fill="#1d2a26">안부확인요원</text>
+      <text x="60" y="181" font-size="10.5" fill="#5b6b66">R1 즉시 출동</text>
+      <text x="60" y="195" font-size="10.5" fill="#5b6b66">R2·R3·R4·R7 순회</text>
+      <text x="16" y="218" font-size="10.5" fill="#5b6b66">응급이면 119 · 본 것 기록</text>
+      <!-- 공무원 -->
+      <rect x="178" y="78" width="158" height="150" rx="14" fill="#e4f4ec"/>
+      <text x="257" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#2f8f63">주민센터 (B2G)</text>
+      <circle cx="206" cy="124" r="8" fill="#2f8f63"/><path d="M194 152 Q194 134 206 134 Q218 134 218 152Z" fill="#2f8f63"/>
+      <text x="226" y="122" font-size="12" font-weight="800" fill="#1d2a26">복지 공무원</text>
+      <text x="226" y="137" font-size="10.5" fill="#5b6b66">전화·방문 상담</text>
+      <text x="226" y="151" font-size="10.5" fill="#5b6b66">R5·R6·R8 직접</text>
+      <rect x="190" y="164" width="134" height="52" rx="8" fill="#fff"/>
+      <text x="200" y="182" font-size="11" font-weight="800" fill="#2f8f63">✓ 자격 판단</text>
+      <text x="200" y="197" font-size="11" font-weight="800" fill="#2f8f63">✓ 복지 연계 · 최종 기록</text>
+      <text x="200" y="211" font-size="9.5" fill="#5b6b66">위탁하지 않는 일</text>
+      <!-- 연결 -->
+      <path d="M150 200 Q170 250 190 222" fill="none" stroke="#2f7fc1" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#op-a)"/>
+      <rect x="40" y="246" width="260" height="48" rx="12" fill="#fdf4e1"/>
+      <text x="170" y="266" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8a5d00">현장 기록 → 공무원 화면에서 경보와 함께</text>
+      <text x="170" y="283" text-anchor="middle" font-size="10.5" fill="#5b6b66">데이터와 사람이 본 것이 서로를 뒷받침해요</text>
+    </svg>
+    <p class="src">R5·R6·R8은 건강·형편을 짐작하게 하는 정보라 요원에게 보내지 않아요(개인정보 보호법 제23조 취지). 위탁은 같은 법 제26조에 따라 문서 계약·공개·교육·감독을 거칩니다.</p>
+  </div>
+
+  <div class="op">
+    <h3>R1 쓰러짐 의심: 출동과 연락을 동시에</h3>
+    <svg viewBox="0 0 340 330" role="img" aria-label="R1이 뜨면 요원이 바로 출발하고, 동시에 관제가 본인, 보호자, 등록한 이웃에게 전화한다. 직접 확인되면 회차하고, 아니면 30분 안에 도착해 확인하고 응답이 없으면 119에 신고한다">
+      <line x1="30" y1="20" x2="30" y2="310" stroke="#c9d3cf" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="30" cy="22" r="12" fill="#c8452f"/><text x="30" y="27" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">!</text>
+      <text x="52" y="18" font-size="11" font-weight="800" fill="#c8452f">0분</text><text x="52" y="33" font-size="12.5" font-weight="800" fill="#1d2a26">R1 감지 → 요원 바로 출발</text>
+      <rect x="52" y="44" width="282" height="120" rx="12" fill="#e6f1fa"/>
+      <text x="64" y="64" font-size="12" font-weight="800" fill="#1d5c8f">동시에 관제가 전화</text>
+      <rect x="64" y="74" width="74" height="26" rx="13" fill="#fff"/><text x="101" y="91" text-anchor="middle" font-size="11.5" fill="#1d2a26">① 본인</text>
+      <rect x="146" y="74" width="80" height="26" rx="13" fill="#fff"/><text x="186" y="91" text-anchor="middle" font-size="11.5" fill="#1d2a26">② 보호자</text>
+      <rect x="234" y="74" width="92" height="26" rx="13" fill="#fff"/><text x="280" y="91" text-anchor="middle" font-size="11.5" fill="#1d2a26">③ 등록한 이웃</text>
+      <rect x="64" y="110" width="262" height="44" rx="8" fill="#e4f4ec"/>
+      <text x="74" y="128" font-size="11.5" font-weight="800" fill="#2f8f63">직접 확인되면 → 회차 문자, 출동 취소</text>
+      <text x="74" y="145" font-size="10.5" fill="#1d2a26">✓ 본인 통화 · ✓ 지금 함께 있음  </text><text x="232" y="145" font-size="10.5" fill="#c8452f">✕ 짐작은 계속</text>
+      <circle cx="30" cy="186" r="9" fill="#e0a325"/>
+      <text x="52" y="182" font-size="11" font-weight="800" fill="#8a5d00">10분</text><text x="52" y="197" font-size="12" fill="#1d2a26">요원 미수락 → 관제가 다른 요원 배정</text>
+      <circle cx="30" cy="232" r="9" fill="#2f7fc1"/>
+      <text x="52" y="228" font-size="11" font-weight="800" fill="#1d5c8f">30분</text><text x="52" y="243" font-size="12" fill="#1d2a26">도착 · 문 두드림 → 응답 없으면 119</text>
+      <text x="52" y="258" font-size="10.5" fill="#5b6b66">문은 억지로 열지 않아요 (119·경찰 판단)</text>
+      <circle cx="30" cy="292" r="11" fill="#2f8f63"/><path d="M25 292 L29 296 L36 288" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="52" y="288" font-size="11" font-weight="800" fill="#2f8f63">결과</text><text x="52" y="303" font-size="12" fill="#1d2a26">공무원에게 자동 문자 → 최종 기록</text>
+    </svg>
+    <p class="src">불을 켜 두고 여행 간 집은 데이터만으로 쓰러짐과 구분할 수 없습니다. 그래서 동시 연락과 사전 외출 등록으로 걸러내고, 오탐은 이유와 함께 기록해 가구별 기준을 고칩니다. 시간 기준은 모두 시연용 [가정]입니다.</p>
+  </div>
+</section>
+
 <!-- 06 설계 근거 -->
 <section id="design">
-  <h2><small>07 설계 근거</small>연구가 말한 것을 이렇게 반영했습니다</h2>
+  <h2><small>08 설계 근거</small>연구가 말한 것을 이렇게 반영했습니다</h2>
   <div class="map">
     <div class="m"><div class="f">노인 81.6%가 온라인 신청서를 쓰지 못한다 [2]</div><div class="a">노인에게 앱을 쓰게 하지 않습니다. 담당자가 찾아가서 <b>신청까지 돕습니다.</b></div></div>
     <div class="m"><div class="f">노인은 사람을 통해 정보를 얻고, 독거노인은 공무원·사회복지사에게 의존한다 [2]</div><div class="a">알림은 노인이 아니라 <b>담당자에게</b> 갑니다. 연결의 마지막은 언제나 사람입니다.</div></div>
@@ -732,13 +829,42 @@
 
 <!-- 07 시연 -->
 <section id="demo">
-  <h2><small>08 시연</small>담당자 화면</h2>
+  <h2><small>09 시연</small>담당자 화면</h2>
   <div class="video">시연 영상 자리<br>(경보 목록 → 가구 상세 → 추천 카드 → 확인 기록)</div>
+  <h3 style="margin-top:18px">문자는 이렇게 갑니다 <span style="font-weight:400;color:var(--sub);font-size:13px">(값은 모두 가상)</span></h3>
+  <div class="phones">
+    <div class="phone">
+      <div class="top"><b>안부확인요원 업무폰</b>발신 전용 번호</div>
+      <div class="bub hl">[생활안전 출동] D0312 ○○동 긴급 안부. 30분 내 도착, 주소는 앱에서 확인<small>07:10</small></div>
+      <div class="bub ok">[생활안전 회차] D0312 ○○동 본인 통화로 안부 확인됨. 출동 취소, 복귀<small>07:18</small></div>
+    </div>
+    <div class="phone">
+      <div class="top"><b>복지 공무원</b>발신 전용 번호</div>
+      <div class="bub hl">[생활안전] H012 현장 07:32 도착, 응답 없음. 119 신고함. 확인 부탁<small>07:33</small></div>
+      <div class="bub">[생활안전] H021 순회 관찰 2건. 앱에서 확인 후 연계 검토 부탁<small>17:00</small></div>
+    </div>
+  </div>
+  <p class="src">문자에는 번호와 동까지만 씁니다. 이름·주소·복지 프로그램 이름은 로그인한 화면에서만 보입니다.</p>
+
+  <h3 style="margin-top:18px">링크를 누르면: 연계 화면</h3>
+  <div class="scr">
+    <div class="hd"><b>H044 · 북구 ○○동 (가상)</b><span class="bdg y">R8 경제적 위축</span></div>
+    <div class="two">
+      <div><b style="color:var(--water)">데이터</b><br>한 달째 비슷한 가구 평균의 35%
+        <svg viewBox="0 0 100 26" style="display:block;width:100%;margin-top:4px" aria-hidden="true"><line x1="2" y1="6" x2="98" y2="6" stroke="#c9d3cf" stroke-dasharray="3 2"/><polyline points="2,6 20,7 38,6 50,16 68,20 84,21 98,21" fill="none" stroke="#2f7fc1" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+      <div><b style="color:var(--ok)">현장 관찰 (요원)</b><br>☑ 난방기를 켜지 않고 계심<br>☑ 먹을거리가 거의 없어 보임</div>
+    </div>
+    <div class="pc"><div class="t">긴급복지지원<span class="bdg y">확인 필요</span></div><div class="w">왜: 생활 위축 + 난방 안 함 관찰</div><div class="bt"><span class="on">연결함</span><span>해당 없음</span></div></div>
+    <div class="pc"><div class="t">기초생활보장 신청<span class="bdg b">신청 검토</span></div><div class="w">왜: 수급자가 아닌데 위축이 한 달째</div><div class="bt"><span>연결함</span><span>해당 없음</span></div></div>
+    <div class="pc"><div class="t">에너지바우처<span class="bdg r">미충족</span></div><div class="w">생계·의료급여 가구 대상 · 수급되면 다시 확인</div><div class="bt"><span>연결함</span><span>해당 없음</span></div></div>
+    <p class="src">이미 이용 중인 응급안전안심서비스는 후보에서 뺍니다. 자격 배지는 후보를 거르는 데까지만 쓰고, 결정은 담당자가 합니다.</p>
+  </div>
+
 </section>
 
 <!-- 08 실현 가능성 -->
 <section id="real">
-  <h2><small>09 실현 가능성</small>지금 시작할 수 있습니다</h2>
+  <h2><small>10 실현 가능성</small>지금 시작할 수 있습니다</h2>
   <div class="steps">
     <div class="step"><em>1단계</em><b>수도</b>: 지자체 상수도 원격검침 데이터로, 동의한 독거노인 가구에서 시범 운영합니다.</div>
     <div class="step"><em>2단계</em><b>전기</b>: 한전과 협약해 전기 데이터를 연계합니다. 울산 남구가 이미 전력 데이터로 안부를 확인하고 있습니다 [7].</div>
@@ -751,7 +877,7 @@
 
 <!-- 09 원칙 -->
 <section id="ethics">
-  <h2><small>10 원칙</small>감시가 아니라 돌봄입니다</h2>
+  <h2><small>11 원칙</small>감시가 아니라 돌봄입니다</h2>
   <ul class="principles">
     <li><b>동의한 가구만</b> 대상으로 하고, 원하지 않으면 언제든 그만둘 수 있습니다.</li>
     <li>추천은 후보일 뿐, <b>최종 판단은 담당자</b>가 합니다.</li>
@@ -761,7 +887,7 @@
     <li>법이 정한 대로 씁니다. 원자료는 <b>동의한 가구만</b> 연계하고(개인정보 보호법 제15조·제18조), 기준을 다듬는 연구에는 <b>가명정보</b>만 씁니다(제28조의2) [21].</li>
     <li>자동으로 신청하지 않고 <b>상담 후 함께 결정</b>합니다. 예를 들어 기초연금을 받으면 생계급여가 줄 수 있어서, 일부러 신청하지 않는 노인도 있습니다 [5].</li>
   </ul>
-  <div class="warn"><b>한계도 분명합니다.</b> 데이터로 모든 위기를 잡을 수는 없고, 발굴은 제도 개선을 대신하지 못하는 보완책입니다 [5]. 그래서 물빛안부는 사람의 손이 닿는 시간을 앞당기는 도구를 목표로 합니다.</div>
+  <div class="warn"><b>한계도 분명합니다.</b> 데이터로 모든 위기를 잡을 수는 없고, 발굴은 제도 개선을 대신하지 못하는 보완책입니다 [5]. 그래서 이 서비스는 사람의 손이 닿는 시간을 앞당기는 도구를 목표로 합니다.</div>
 </section>
 
 <!-- 참고문헌 -->
@@ -794,7 +920,7 @@
 </section>
 
 <footer>
-  물빛안부 (가칭) · 공모전 출품작<br>
+  독거노인 생활안전 서비스 · 공모전 출품작<br>
   팀 정보 자리
 </footer>
 
