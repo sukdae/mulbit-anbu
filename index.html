@@ -152,6 +152,24 @@
     ol.ig-flow li:nth-child(2)::after{content:none}
     .ig-cols{grid-template-columns:1fr}
   }
+  /* infographic v2: pictures */
+  .ig svg{display:block;width:100%;height:auto}
+  .ig svg text{font-family:inherit}
+  .ig-nums div{padding:10px 8px 8px}
+  .ig-nums .pic{margin:4px 0 2px}
+  .ig-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ig-cards div{background:#fff;border-radius:12px;padding:10px 8px;text-align:center;position:relative}
+  .ig-cards svg{width:64px;margin:0 auto}
+  .ig-cards b{display:block;font-size:13.5px;margin-top:4px}
+  .ig-cards span{display:block;font-size:11.5px;color:var(--sub);line-height:1.35}
+  .ig-cards em{position:absolute;left:8px;top:6px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--water);
+               border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center}
+  .ig-day{background:#fff;border-radius:12px;padding:10px;margin-top:8px}
+  .ig-day h4{font-size:13px;margin-bottom:2px}
+  .ig-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ig-icons div{background:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-size:11.5px;color:var(--sub);line-height:1.4}
+  .ig-icons svg{width:46px;margin:0 auto 4px}
+  .ig-icons b{display:block;color:var(--ink);font-size:13px}
 </style>
 </head>
 <body>
@@ -170,15 +188,39 @@
 
 <!-- 00 한눈에 보기 (인포그래픽) -->
 <section id="overview" class="ig" aria-label="물빛안부 한눈에 보기">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="ig-p" viewBox="0 0 12 18"><circle cx="6" cy="4" r="3.4"/><path d="M0.5 18 Q0.5 9 6 9 Q11.5 9 11.5 18Z"/></symbol>
+  </defs></svg>
   <div class="ig-head"><h2><small>한눈에 보기</small>물빛안부를 한 장으로</h2></div>
 
   <div class="ig-block why">
     <span class="ig-label">왜 필요한가</span>
     <div class="ig-nums">
-      <div><b>2.8<em>배</em></b><span>울산 노인 인구 16년 증가<br>(전국 2.1배, 증가 속도 1위)</span></div>
-      <div><b>2028<em>년</em></b><span>울산 초고령사회 진입 전망</span></div>
-      <div><b>8명 중 1명</b><span>온라인 복지 신청서를<br>쓸 수 있는 노인</span></div>
-      <div><b>56.1%</b><span>복지를 신청하지 않은 이유<br>1위 '제도를 잘 몰라서'</span></div>
+      <div><b>2.8<em>배</em></b>
+        <svg class="pic" viewBox="0 0 120 70" role="img" aria-label="노인 인구 증가 전국 2.1배, 울산 2.8배">
+          <line x1="10" y1="54" x2="110" y2="54" stroke="#e1e7e4"/>
+          <rect x="28" y="16.2" width="24" height="37.8" rx="4" fill="#c9d3cf"/><text x="40" y="12" text-anchor="middle" font-size="11" fill="#5b6b66">2.1배</text>
+          <rect x="68" y="3.6" width="24" height="50.4" rx="4" fill="#c8452f"/>
+          <text x="40" y="67" text-anchor="middle" font-size="11" fill="#5b6b66">전국</text><text x="80" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#c8452f">울산</text>
+        </svg><span>노인 인구 16년 증가<br>속도 전국 1위</span></div>
+      <div><b>2028<em>년</em></b>
+        <svg class="pic" viewBox="0 0 120 70" role="img" aria-label="울산 고령인구 비율 2010년 6.7%에서 2052년 43.7% 전망, 2028년 20% 넘어 초고령사회">
+          <line x1="6" y1="40" x2="116" y2="40" stroke="#c8452f" stroke-dasharray="3 3"/><text x="114" y="51" text-anchor="end" font-size="9.5" fill="#c8452f">초고령 20%</text>
+          <polyline points="8,54.6 33,48.7 48,40.7" fill="none" stroke="#2f7fc1" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="48,40.7 78,24.4 113,13.9" fill="none" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <circle cx="53" cy="40" r="5" fill="#c8452f" stroke="#fff" stroke-width="2"/>
+          <text x="8" y="67" font-size="10" fill="#5b6b66">2010</text><text x="113" y="67" text-anchor="end" font-size="10" fill="#5b6b66">2052</text>
+        </svg><span>울산 초고령사회<br>진입 전망</span></div>
+      <div><b>8명 중 1명</b>
+        <svg class="pic" viewBox="0 0 120 40" role="img" aria-label="노인 8명 중 1명만 온라인 신청서 작성 가능"><use href="#ig-p" x="4" y="4" width="12" height="18" fill="#c8452f"/><use href="#ig-p" x="18" y="4" width="12" height="18" fill="#c9d3cf"/><use href="#ig-p" x="32" y="4" width="12" height="18" fill="#c9d3cf"/><use href="#ig-p" x="46" y="4" width="12" height="18" fill="#c9d3cf"/><use href="#ig-p" x="60" y="4" width="12" height="18" fill="#c9d3cf"/><use href="#ig-p" x="74" y="4" width="12" height="18" fill="#c9d3cf"/><use href="#ig-p" x="88" y="4" width="12" height="18" fill="#c9d3cf"/><use href="#ig-p" x="102" y="4" width="12" height="18" fill="#c9d3cf"/>
+          <text x="10" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#c8452f">가능</text></svg>
+        <span>온라인 복지 신청서를<br>쓸 수 있는 노인</span></div>
+      <div><b>56.1%</b>
+        <svg class="pic" viewBox="0 0 120 70" role="img" aria-label="복지 미신청 이유 1위 제도를 잘 몰라서 56.1%">
+          <circle cx="60" cy="35" r="24" fill="none" stroke="#e1e7e4" stroke-width="11"/>
+          <circle cx="60" cy="35" r="24" fill="none" stroke="#c8452f" stroke-width="11" stroke-dasharray="84.6 150.8" transform="rotate(-90 60 35)"/>
+          <text x="60" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#c8452f">?</text>
+        </svg><span>복지 미신청 이유 1위<br>'제도를 잘 몰라서'</span></div>
     </div>
     <p class="ig-msg">복지는 신청해야 받는데, 가장 필요한 노인은 신청 창구에 닿기 어렵습니다.</p>
   </div>
@@ -187,16 +229,50 @@
 
   <div class="ig-block how">
     <span class="ig-label">어떻게 해결하나</span>
-    <ol class="ig-flow">
-      <li><i aria-hidden="true">💧⚡</i><b>생활 데이터</b><span>수도·전기<br>사용 패턴</span></li>
-      <li><i aria-hidden="true">🔍</i><b>신호 8가지</b><span>쓰러짐·난방<br>경제적 위축 등</span></li>
-      <li><i aria-hidden="true">📞</i><b>담당자 확인</b><span>전화·방문<br>판단은 사람이</span></li>
-      <li><i aria-hidden="true">🤝</i><b>맞춤 복지</b><span>13개 프로그램<br>신청까지 지원</span></li>
-    </ol>
-    <div class="ig-ex"><span class="t">예</span>
-      <span class="c" style="background:var(--water-soft);color:#1d5c8f">💧 수도 24시간 0</span>+
-      <span class="c" style="background:var(--light-soft);color:#8a5d00">⚡ 전기 켜진 채 그대로</span>→
-      <span class="c" style="background:var(--alert-soft);color:var(--alert)">쓰러짐 의심, 즉시 안부 확인</span>
+    <div class="ig-cards">
+      <div><em>1</em>
+        <svg viewBox="0 0 64 56" aria-hidden="true">
+          <path d="M8 26 L32 6 L56 26" fill="none" stroke="#1f4f74" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="13" y="24" width="38" height="28" rx="3" fill="#e6f1fa" stroke="#1f4f74" stroke-width="2.5"/>
+          <path d="M24 31 C24 31 18 38 18 42 A6 6 0 0 0 30 42 C30 38 24 31 24 31Z" fill="#2f7fc1"/>
+          <circle cx="41" cy="37" r="6" fill="#e0a325"/><rect x="38.5" y="43" width="5" height="4" rx="1" fill="#8a5d00"/>
+        </svg><b>생활 데이터</b><span>수도·전기 사용량<br>평소처럼 지내기만</span></div>
+      <div><em>2</em>
+        <svg viewBox="0 0 64 56" aria-hidden="true">
+          <rect x="4" y="6" width="56" height="44" rx="6" fill="#f6f8f7" stroke="#c9d3cf" stroke-width="2"/>
+          <polyline points="10,34 18,24 26,30 34,20 40,42 48,42 54,42" fill="none" stroke="#2f7fc1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="47" cy="20" r="9" fill="#c8452f"/><text x="47" y="25" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">!</text>
+        </svg><b>이상 신호 감지</b><span>평소와 다른 패턴<br>8가지로 구분</span></div>
+      <div><em>3</em>
+        <svg viewBox="0 0 64 56" aria-hidden="true">
+          <use href="#ig-p" x="6" y="14" width="24" height="36" fill="#2f8f63"/>
+          <path d="M34 8 H58 A4 4 0 0 1 62 12 V26 A4 4 0 0 1 58 30 H44 L38 36 V30 H34 A4 4 0 0 1 30 26 V12 A4 4 0 0 1 34 8Z" fill="#e4f4ec" stroke="#2f8f63" stroke-width="2"/>
+          <text x="46" y="23" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2f8f63">안부</text>
+        </svg><b>담당자 확인</b><span>전화·방문<br>판단은 사람이</span></div>
+      <div><em>4</em>
+        <svg viewBox="0 0 64 56" aria-hidden="true">
+          <rect x="14" y="6" width="38" height="26" rx="4" fill="#fdf4e1" stroke="#e0a325" stroke-width="2"/>
+          <rect x="8" y="14" width="38" height="26" rx="4" fill="#e6f1fa" stroke="#2f7fc1" stroke-width="2"/>
+          <rect x="2" y="22" width="38" height="28" rx="4" fill="#fff" stroke="#2f8f63" stroke-width="2.5"/>
+          <rect x="8" y="29" width="18" height="3" rx="1.5" fill="#c9d3cf"/><rect x="8" y="36" width="24" height="3" rx="1.5" fill="#c9d3cf"/>
+          <circle cx="48" cy="44" r="10" fill="#2f8f63"/><path d="M43 44 L47 48 L53 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg><b>맞춤 복지 연결</b><span>13개 프로그램<br>신청까지 지원</span></div>
+    </div>
+
+    <div class="ig-day">
+      <h4>예: 어느 하루의 그래프</h4>
+      <svg viewBox="0 0 300 150" role="img" aria-label="평소에는 아침과 저녁에 수도를 쓰는데 오늘은 하루 종일 0이고 전기는 켜진 채 그대로여서 쓰러짐 의심 경보">
+        <line x1="8" y1="10" x2="28" y2="10" stroke="#2f7fc1" stroke-width="2.5" stroke-dasharray="4 3" opacity=".6"/><text x="32" y="14" font-size="12" fill="#5b6b66">평소 수도</text>
+        <line x1="100" y1="10" x2="120" y2="10" stroke="#2f7fc1" stroke-width="4"/><text x="124" y="14" font-size="12" font-weight="700" fill="#1d5c8f">오늘 수도 0</text>
+        <line x1="204" y1="10" x2="224" y2="10" stroke="#e0a325" stroke-width="4"/><text x="228" y="14" font-size="12" fill="#8a5d00">전기 그대로</text>
+        <path d="M10 104 H72 Q90 4 108 104 H206 Q224 14 242 104 H292" fill="none" stroke="#2f7fc1" stroke-width="2.5" stroke-dasharray="4 3" opacity=".6"/>
+        <line x1="10" y1="80" x2="292" y2="80" stroke="#e0a325" stroke-width="4" stroke-linecap="round"/>
+        <line x1="10" y1="103" x2="292" y2="103" stroke="#2f7fc1" stroke-width="4" stroke-linecap="round"/>
+        <text x="10" y="120" font-size="11" fill="#5b6b66">0시</text><text x="90" y="120" font-size="11" fill="#5b6b66" text-anchor="middle">아침</text>
+        <text x="224" y="120" font-size="11" fill="#5b6b66" text-anchor="middle">저녁</text><text x="292" y="120" font-size="11" fill="#5b6b66" text-anchor="end">24시</text>
+        <rect x="8" y="128" width="284" height="21" rx="10.5" fill="#fbe9e6"/>
+        <text x="150" y="143" font-size="12.5" font-weight="800" fill="#c8452f" text-anchor="middle">→ 쓰러짐 의심: 담당자가 즉시 안부 확인</text>
+      </svg>
     </div>
   </div>
 
@@ -204,15 +280,25 @@
 
   <div class="ig-block base">
     <span class="ig-label">왜 할 수 있나</span>
-    <div class="ig-cols">
-      <div><b>📚 연구 근거</b>실태조사·논문·국책 보고서가 "찾아가는 연결"을 제안</div>
-      <div><b>⚖️ 법적 근거</b>수도·전기 사용량 변화가 이미 위기가구 발굴 정보로 법령에 있음</div>
-      <div><b>🪜 단계 도입</b>수도 시범 → 전기 연계 → 행정 시스템 연계</div>
+    <div class="ig-icons">
+      <div><svg viewBox="0 0 46 40" aria-hidden="true">
+          <path d="M4 8 Q14 4 23 9 V36 Q14 31 4 35Z" fill="#e4f4ec" stroke="#2f8f63" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M42 8 Q32 4 23 9 V36 Q32 31 42 35Z" fill="#fff" stroke="#2f8f63" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg><b>연구 근거</b>실태조사·논문이<br>"찾아가는 연결" 제안</div>
+      <div><svg viewBox="0 0 46 40" aria-hidden="true">
+          <line x1="23" y1="4" x2="23" y2="34" stroke="#2f8f63" stroke-width="2.5"/><line x1="8" y1="10" x2="38" y2="10" stroke="#2f8f63" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M3 22 L8 10 L13 22Z" fill="#e4f4ec" stroke="#2f8f63" stroke-width="2"/><path d="M33 22 L38 10 L43 22Z" fill="#e4f4ec" stroke="#2f8f63" stroke-width="2"/>
+          <rect x="14" y="34" width="18" height="4" rx="2" fill="#2f8f63"/>
+        </svg><b>법적 근거</b>수도·전기 변화가<br>이미 발굴 정보에</div>
+      <div><svg viewBox="0 0 46 40" aria-hidden="true">
+          <rect x="4" y="28" width="12" height="10" rx="2" fill="#2f7fc1"/><rect x="17" y="18" width="12" height="20" rx="2" fill="#e0a325"/><rect x="30" y="8" width="12" height="30" rx="2" fill="#2f8f63"/>
+          <text x="10" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">1</text><text x="23" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">2</text><text x="36" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">3</text>
+        </svg><b>단계 도입</b>수도 → 전기<br>→ 행정 연계</div>
     </div>
   </div>
 
   <div class="ig-foot"><span>✓ 동의한 가구만</span><span>✓ 최종 판단은 사람</span><span>✓ 감시가 아니라 돌봄</span></div>
-  <p class="src" style="text-align:center">수치 출처는 아래 각 섹션과 참고문헌에 있습니다.</p>
+  <p class="src" style="text-align:center">그래프는 이해를 돕는 그림입니다. 수치 출처는 아래 각 섹션과 참고문헌에 있습니다.</p>
 </section>
 
 <!-- 01 문제 -->
